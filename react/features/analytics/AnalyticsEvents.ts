@@ -308,6 +308,23 @@ export function createDeviceChangedEvent(mediaType: string, deviceType: string) 
 }
 
 /**
+ * Creates an event which indicates that access to the camera or the microphone was denied.
+ *
+ * @param {string} mediaType - The media type of the device ('audio' or 'video').
+ * @param {string} [reason] - Why access was denied: 'user', 'browser', 'os' or 'policy'.
+ * @returns {Object} The event in a format suitable for sending via sendAnalytics.
+ */
+export function createDevicePermissionDeniedEvent(mediaType: string, reason?: string) {
+    return {
+        action: 'device.permission.denied',
+        attributes: {
+            'media_type': mediaType,
+            reason
+        }
+    };
+}
+
+/**
  * Creates an event indicating that an action related to E2EE occurred.
  *
  * @param {string} action - The action which occurred.
@@ -469,6 +486,42 @@ export function createPinnedEvent(action: string, participantId: string, attribu
 export function createPollEvent(action: string) {
     return {
         action: `poll.${action}`
+    };
+}
+
+/**
+ * Creates an event with the result of the pre-call connectivity check.
+ *
+ * @param {Object} result - The result of the check.
+ * @param {boolean} result.connected - Whether the browser connected through the TURN servers.
+ * @param {number} result.durationMs - How long the check took.
+ * @param {string} [result.relayProtocol] - The transport to the TURN servers, when connected.
+ * @returns {Object} The event in a format suitable for sending via sendAnalytics.
+ */
+export function createPreCallTestEvent({ connected, durationMs, relayProtocol }: {
+    connected: boolean; durationMs: number; relayProtocol?: string; }) {
+    return {
+        action: 'precall.test.finished',
+        attributes: {
+            connected,
+            'duration_ms': durationMs,
+            'relay_protocol': relayProtocol
+        }
+    };
+}
+
+/**
+ * Creates an event which indicates that the user opened the full network test from the pre-call connectivity warning.
+ *
+ * @param {string} problem - The problem the warning was about: 'blocked' or 'udpBlocked'.
+ * @returns {Object} The event in a format suitable for sending via sendAnalytics.
+ */
+export function createPreCallTestHelpEvent(problem: string) {
+    return {
+        action: 'precall.test.help.clicked',
+        attributes: {
+            problem
+        }
     };
 }
 

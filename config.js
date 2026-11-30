@@ -856,6 +856,14 @@ var config = {
     // This is useful for scenarios where users might want to start a conference for screensharing only
     // disableInitialGUM: false,
 
+    // Disables the dialog that guides the user through unblocking the microphone or camera, in the browser or in the
+    // OS settings, after access was denied.
+    // disablePermissionGuidanceDialog: false,
+
+    // Disables the dialog that explains why the microphone and camera are needed before the browser asks for
+    // access, on the pre-join screen and when unmuting.
+    // disablePermissionPromptDialog: false,
+
     // Enabling the close page will ignore the welcome page redirection when
     // a call is hangup.
     // enableClosePage: false,
@@ -944,9 +952,12 @@ var config = {
     //     // List of buttons to hide from the extra join options dropdown.
     //     hideExtraJoinButtons: ['no-audio', 'by-phone'],
     //     // Configuration for pre-call test
-    //     // By setting preCallTestEnabled, you enable the pre-call test in the prejoin page.
-    //     // ICE server credentials need to be provided over the preCallTestICEUrl
+    //     // By setting preCallTestEnabled, the prejoin page checks that the browser can connect through the TURN
+    //     // servers, and warns when the network blocks it or allows only TCP. Nothing is shown otherwise.
+    //     // preCallTestICEUrl returns the TURN servers and their credentials as { iceServers: [...] }.
+    //     // preCallTestHelpUrl, if set, is linked from the warning, e.g. a page with a full network test.
     //     preCallTestEnabled: false,
+    //     preCallTestHelpUrl: '',
     //     preCallTestICEUrl: '',
     //     // Shows the hangup button in the lobby screen.
     //     showHangUp: true,
@@ -1863,6 +1874,10 @@ var config = {
     // },
     // The default type of desktop sharing sources that will be used in the electron app.
     // desktopSharingSources: ['screen', 'window'],
+
+    // Set by Electron apps that have NSAudioCaptureUsageDescription in their macOS Info.plist. The desktop picker
+    // then offers system audio on macOS 14.2 or later with Electron 43.4 or later.
+    // desktopSharingMacOSSystemAudio: false,
 
     // Disables the echo cancelation for local audio tracks.
     // disableAEC: true,
